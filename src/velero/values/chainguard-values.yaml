@@ -1,0 +1,20 @@
+# Copyright 2025 Defense Unicorns
+# SPDX-License-Identifier: AGPL-3.0-or-later OR LicenseRef-Defense-Unicorns-Commercial
+
+image:
+  repository: cgr.dev/chainguard/velero
+  tag: 1.17.2
+
+initContainers:
+  - name: velero-plugin-for-aws
+    image: cgr.dev/chainguard/velero-plugin-for-aws:1.13.2
+    imagePullPolicy: IfNotPresent
+    volumeMounts:
+      - mountPath: /target
+        name: plugins
+  - name: velero-plugin-for-azure
+    image: cgr.dev/chainguard/velero-plugin-for-microsoft-azure:1.13.2
+    imagePullPolicy: IfNotPresent
+    volumeMounts:
+      - mountPath: /target
+        name: plugins

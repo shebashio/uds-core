@@ -1,0 +1,6 @@
+# Copyright 2025 Defense Unicorns
+# SPDX-License-Identifier: AGPL-3.0-or-later OR LicenseRef-Defense-Unicorns-Commercial
+
+image:
+  repository: cgr.dev/chainguard/metrics-server
+  tag: "0.8.1"

@@ -148,6 +148,7 @@ jobs:
           ghToken: ${{ secrets.GITHUB_TOKEN }}
           rapidfortUsername: ${{ secrets.RAPIDFORT_USERNAME }}
           rapidfortPassword: ${{ secrets.RAPIDFORT_PASSWORD }}
+          chainguardIdentity: ${{ secrets.CHAINGUARD_IDENTITY }}
 
       - name: Check multi-arch images
         uses: ./.github/actions/check-multiarch
@@ -161,7 +162,7 @@ jobs:
     strategy:
       matrix:
         package: ${{ fromJson(needs.check-paths.outputs.combined) }}
-        flavor: [upstream, registry1, unicorn]
+        flavor: [upstream, registry1, unicorn, chainguard]
         test_type: [install]
         # Upgrade tests are included for all flavors, but ONLY for `all` package tests
         include:
@@ -190,7 +191,7 @@ jobs:
     strategy:
       matrix:
         package: [all]
-        flavor: [upstream, registry1, unicorn]
+        flavor: [upstream, registry1, unicorn, chainguard]
         test_type: [install, upgrade]
     uses: ./.github/workflows/test-shim.yaml
     with:

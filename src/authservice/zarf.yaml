@@ -48,3 +48,16 @@ components:
           - values/unicorn-values.yaml
     images:
       - quay.io/rfcurated/istio-ecosystem/authservice:1.1.5-jammy-scratch-fips-rfcurated
+
+  - name: authservice
+    required: true
+    only:
+      flavor: chainguard
+    import:
+      path: common
+    charts:
+      - name: authservice
+        valuesFiles:
+          - values/chainguard-values.yaml
+    images:
+      - cgr.dev/chainguard/authservice:1.1.5

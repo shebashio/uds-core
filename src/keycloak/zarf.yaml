@@ -61,3 +61,17 @@ components:
     images:
       - quay.io/rfcurated/keycloak:26.5.2-jammy-fips-rfcurated
       - ghcr.io/defenseunicorns/uds/identity-config:0.23.0
+
+  - name: keycloak
+    required: true
+    only:
+      flavor: chainguard
+    import:
+      path: common
+    charts:
+      - name: keycloak
+        valuesFiles:
+          - "values/chainguard-values.yaml"
+    images:
+      - cgr.dev/chainguard/keycloak:26.5.2
+      - ghcr.io/defenseunicorns/uds/identity-config:0.23.0

@@ -20,6 +20,10 @@ inputs:
   rapidfortPassword:
     description: "RAPIDFORT_PASSWORD"
     required: true
+  chainguardIdentity:
+    description: "Chainguard identity token or service account for cgr.dev login"
+    required: false
+    default: ""
 
 runs:
   using: "composite"
@@ -79,3 +83,10 @@ runs:
         RAPIDFORT_USERNAME: ${{ inputs.rapidfortUsername }}
         RAPIDFORT_PASSWORD: ${{ inputs.rapidfortPassword }}
       run: echo "${{ env.RAPIDFORT_PASSWORD }}" | uds zarf tools registry login -u "${{ env.RAPIDFORT_USERNAME }}" --password-stdin quay.io
+
+    - name: Chainguard Login
+      if: ${{ inputs.chainguardIdentity != '' }}
+      shell: bash
+      env:
+        CHAINGUARD_IDENTITY: ${{ inputs.chainguardIdentity }}
+      run: echo "${{ env.CHAINGUARD_IDENTITY }}" | uds zarf tools registry login -u "_token" --password-stdin cgr.dev

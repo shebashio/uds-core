@@ -46,3 +46,16 @@ components:
           - "values/unicorn-values.yaml"
     images:
       - quay.io/rfcurated/metrics-server:0.8.1-jammy-scratch-fips-rfcurated-rfhardened
+
+  - name: metrics-server
+    required: false
+    only:
+      flavor: chainguard
+    import:
+      path: common
+    charts:
+      - name: metrics-server
+        valuesFiles:
+          - "values/chainguard-values.yaml"
+    images:
+      - cgr.dev/chainguard/metrics-server:0.8.1

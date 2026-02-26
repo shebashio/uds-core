@@ -31,7 +31,7 @@ jobs:
 
     strategy:
       matrix:
-        flavor: [upstream, registry1, unicorn]
+        flavor: [upstream, registry1, unicorn, chainguard]
 
     steps:
       - name: Checkout repository
@@ -51,6 +51,7 @@ jobs:
           ghToken: ${{ secrets.GITHUB_TOKEN }}
           rapidfortUsername: ${{ secrets.RAPIDFORT_USERNAME }}
           rapidfortPassword: ${{ secrets.RAPIDFORT_PASSWORD }}
+          chainguardIdentity: ${{ secrets.CHAINGUARD_IDENTITY }}
 
       - name: Run UDS Core Private PKI Test
         run: uds run -f tasks/test.yaml uds-core-private-pki --set FLAVOR=${{ matrix.flavor }} --no-progress

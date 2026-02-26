@@ -1,0 +1,56 @@
+# Copyright 2025 Defense Unicorns
+# SPDX-License-Identifier: AGPL-3.0-or-later OR LicenseRef-Defense-Unicorns-Commercial
+
+alertmanager:
+  alertmanagerSpec:
+    image:
+      registry: cgr.dev
+      repository: chainguard/prometheus-alertmanager
+      tag: 0.30.1
+kube-state-metrics:
+  image:
+    registry: cgr.dev
+    repository: chainguard/kube-state-metrics
+    tag: 2.18.0
+  securityContext:
+    enabled: true
+    fsGroup: 65532
+    runAsGroup: 65532
+    runAsNonRoot: true
+    runAsUser: 65532
+prometheus:
+  prometheusSpec:
+    image:
+      registry: cgr.dev
+      repository: chainguard/prometheus
+      tag: 3.9.1
+prometheus-node-exporter:
+  image:
+    registry: cgr.dev
+    repository: chainguard/prometheus-node-exporter
+    tag: 1.10.2
+prometheusOperator:
+  admissionWebhooks:
+    containerSecurityContext:
+      capabilities:
+        drop:
+          - ALL
+    patch:
+      enabled: true
+      image:
+        registry: cgr.dev
+        repository: chainguard/kube-webhook-certgen
+        tag: 1.6.5
+      securityContext:
+        runAsGroup: 65532
+        runAsNonRoot: true
+        runAsUser: 65532
+  image:
+    registry: cgr.dev
+    repository: chainguard/prometheus-operator
+    tag: 0.88.0
+  prometheusConfigReloader:
+    image:
+      registry: cgr.dev
+      repository: chainguard/prometheus-config-reloader
+      tag: 0.88.0

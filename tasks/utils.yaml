@@ -16,8 +16,8 @@ tasks:
       - description: "Determine repository for the given flavor/type of release"
         cmd: |
           repo="${BASE_REPO}"
-          # unicorn flavor = private repository
-          if [ "${FLAVOR}" = "unicorn" ]; then
+          # unicorn and chainguard flavors = private repository (require paid subscriptions)
+          if [ "${FLAVOR}" = "unicorn" ] || [ "${FLAVOR}" = "chainguard" ]; then
             repo="${repo}/private"
           fi
           repo="${repo}/uds"

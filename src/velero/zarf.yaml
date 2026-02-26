@@ -54,3 +54,18 @@ components:
       - quay.io/rfcurated/velero/velero:1.17.2-jammy-scratch-fips-rfcurated
       - quay.io/rfcurated/velero/velero-plugin-for-aws:1.13.2-jammy-scratch-fips-rfcurated
       - quay.io/rfcurated/velero/velero-plugin-for-microsoft-azure:1.13.2-jammy-scratch-fips-rfcurated
+
+  - name: velero
+    required: true
+    only:
+      flavor: chainguard
+    import:
+      path: common
+    charts:
+      - name: velero
+        valuesFiles:
+          - values/chainguard-values.yaml
+    images:
+      - cgr.dev/chainguard/velero:1.17.2
+      - cgr.dev/chainguard/velero-plugin-for-aws:1.13.2
+      - cgr.dev/chainguard/velero-plugin-for-microsoft-azure:1.13.2

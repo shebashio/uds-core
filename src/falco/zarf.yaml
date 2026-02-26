@@ -55,3 +55,18 @@ components:
     images:
       - quay.io/rfcurated/falcosecurity/falco:0.42.1-jammy-scratch-fips-rfcurated
       - quay.io/rfcurated/falcosecurity/falcosidekick:2.32.0-jammy-scratch-fips-rfcurated
+
+  - name: falco
+    description: "Deploy Falco"
+    required: true
+    only:
+      flavor: chainguard
+    import:
+      path: common
+    charts:
+      - name: falco
+        valuesFiles:
+          - values/chainguard-values.yaml
+    images:
+      - cgr.dev/chainguard/falco-no-driver:0.42.1
+      - cgr.dev/chainguard/falcosidekick:2.32.0

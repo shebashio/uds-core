@@ -80,6 +80,26 @@ components:
       - "quay.io/rfcurated/prometheus:3.9.1-jammy-fips-rfcurated-rfhardened"
       - "quay.io/rfcurated/ingress-nginx/kube-webhook-certgen:1.6.5-jammy-fips-rfcurated-rfhardened"
 
+  - name: kube-prometheus-stack
+    required: true
+    description: "Install kube-prometheus-stack using the helm chart https://github.com/prometheus-community/helm-charts/tree/main/charts/kube-prometheus-stack"
+    only:
+      flavor: chainguard
+    import:
+      path: common
+    charts:
+      - name: kube-prometheus-stack
+        valuesFiles:
+          - "values/chainguard/kube-prometheus-stack.yaml"
+    images:
+      - "cgr.dev/chainguard/prometheus-node-exporter:1.10.2"
+      - "cgr.dev/chainguard/prometheus-operator:0.88.0"
+      - "cgr.dev/chainguard/kube-state-metrics:2.18.0"
+      - "cgr.dev/chainguard/prometheus-alertmanager:0.30.1"
+      - "cgr.dev/chainguard/prometheus-config-reloader:0.88.0"
+      - "cgr.dev/chainguard/prometheus:3.9.1"
+      - "cgr.dev/chainguard/kube-webhook-certgen:1.6.5"
+
   - name: prometheus-blackbox-exporter
     required: false
     description: "UDS Core Prometheus Blackbox Exporter"
@@ -121,3 +141,17 @@ components:
           - "values/unicorn/blackbox-exporter.yaml"
     images:
       - "quay.io/rfcurated/prometheus/blackbox-exporter:0.28.0-jammy-scratch-fips-rfcurated-rfhardened"
+
+  - name: prometheus-blackbox-exporter
+    required: false
+    description: "UDS Core Prometheus Blackbox Exporter"
+    only:
+      flavor: chainguard
+    import:
+      path: common
+    charts:
+      - name: prometheus-blackbox-exporter
+        valuesFiles:
+          - "values/chainguard/blackbox-exporter.yaml"
+    images:
+      - "cgr.dev/chainguard/prometheus-blackbox-exporter:0.28.0"

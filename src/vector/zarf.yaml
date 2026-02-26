@@ -53,3 +53,17 @@ components:
           - values/unicorn-values.yaml
     images:
       - quay.io/rfcurated/vector:0.53.0-jammy-fips-rfcurated-rfhardened
+
+  - name: vector
+    required: true
+    description: "Deploy Vector"
+    only:
+      flavor: chainguard
+    import:
+      path: common
+    charts:
+      - name: vector
+        valuesFiles:
+          - values/chainguard-values.yaml
+    images:
+      - cgr.dev/chainguard/vector:0.53.0

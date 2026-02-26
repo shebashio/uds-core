@@ -88,6 +88,30 @@ components:
       - quay.io/rfcurated/istio/ztunnel:1.28.3-jammy-scratch-fips-rfcurated
     # @lulaEnd b4367e52-bef0-4463-a906-e5af6b4aa015
 
+  - name: istio-controlplane
+    required: true
+    only:
+      flavor: chainguard
+    import:
+      path: common
+    charts:
+      - name: istiod
+        valuesFiles:
+          - "values/chainguard/istiod.yaml"
+      - name: cni
+        valuesFiles:
+          - "values/chainguard/cni.yaml"
+      - name: ztunnel
+        valuesFiles:
+          - "values/chainguard/ztunnel.yaml"
+    # @lulaStart b4367e52-bef0-4463-a906-e5af6b4aa015
+    images:
+      - cgr.dev/chainguard/istio-pilot:1.28.3
+      - cgr.dev/chainguard/istio-proxy:1.28.3
+      - cgr.dev/chainguard/istio-install-cni:1.28.3
+      - cgr.dev/chainguard/ztunnel:1.28.3
+    # @lulaEnd b4367e52-bef0-4463-a906-e5af6b4aa015
+
   - name: gateway-api-crds
     required: true
     import:

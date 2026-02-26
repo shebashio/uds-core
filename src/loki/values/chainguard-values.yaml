@@ -1,0 +1,21 @@
+# Copyright 2025 Defense Unicorns
+# SPDX-License-Identifier: AGPL-3.0-or-later OR LicenseRef-Defense-Unicorns-Commercial
+
+loki:
+  image:
+    registry: cgr.dev
+    repository: chainguard/loki
+    tag: 3.6.4
+gateway:
+  image:
+    registry: cgr.dev
+    repository: chainguard/nginx
+    tag: 1.29
+memcached:
+  image:
+    repository: cgr.dev/chainguard/memcached
+    tag: 1.6.40
+sidecar:
+  image:
+    repository: cgr.dev/chainguard/k8s-sidecar
+    tag: 2.5.0

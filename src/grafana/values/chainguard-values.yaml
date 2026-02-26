@@ -1,0 +1,24 @@
+# Copyright 2025 Defense Unicorns
+# SPDX-License-Identifier: AGPL-3.0-or-later OR LicenseRef-Defense-Unicorns-Commercial
+
+image:
+  registry: cgr.dev
+  repository: chainguard/grafana
+  tag: 12.3.2
+
+initChownData:
+  image:
+    registry: cgr.dev
+    repository: chainguard/busybox
+    tag: 1.37.0
+
+downloadDashboardsImage:
+  registry: cgr.dev
+  repository: chainguard/curl
+  tag: 8.18.0
+
+sidecar:
+  image:
+    registry: cgr.dev
+    repository: chainguard/k8s-sidecar
+    tag: 2.5.0

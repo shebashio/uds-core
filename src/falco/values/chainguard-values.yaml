@@ -1,0 +1,15 @@
+# Copyright 2025 Defense Unicorns
+# SPDX-License-Identifier: AGPL-3.0-or-later OR LicenseRef-Defense-Unicorns-Commercial
+
+image:
+  registry: cgr.dev
+  repository: chainguard/falco-no-driver
+  tag: 0.42.1
+  pullPolicy: IfNotPresent
+
+falcosidekick:
+  image:
+    registry: cgr.dev
+    repository: chainguard/falcosidekick
+    tag: 2.32.0
+    pullPolicy: IfNotPresent

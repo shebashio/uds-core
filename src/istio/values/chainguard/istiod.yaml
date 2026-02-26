@@ -1,0 +1,12 @@
+# Copyright 2025 Defense Unicorns
+# SPDX-License-Identifier: AGPL-3.0-or-later OR LicenseRef-Defense-Unicorns-Commercial
+
+pilot:
+  image: "cgr.dev/chainguard/istio-pilot:1.28.3"
+global:
+  proxy_init:
+    # renovate: image=cgr.dev/chainguard/istio-proxy
+    image: "###ZARF_REGISTRY###/chainguard/istio-proxy:1.28.3"
+  proxy:
+    # renovate: image=cgr.dev/chainguard/istio-proxy
+    image: "###ZARF_REGISTRY###/chainguard/istio-proxy:1.28.3"

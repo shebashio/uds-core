@@ -1,0 +1,18 @@
+# Copyright 2025 Defense Unicorns
+# SPDX-License-Identifier: AGPL-3.0-or-later OR LicenseRef-Defense-Unicorns-Commercial
+
+podSecurityContext:
+  fsGroup: 1000
+securityContext:
+  runAsUser: 1000
+  runAsGroup: 1000
+  runAsNonRoot: true
+  capabilities:
+    drop:
+      - ALL
+image:
+  repository: cgr.dev/chainguard/keycloak
+  tag: "26.5.2"
+
+migrations:
+  deleteGeneratedTrustStore: true
